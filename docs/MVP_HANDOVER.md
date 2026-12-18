@@ -20,6 +20,7 @@ open.
 | Static analysis | `ruff check` clean, `ruff format` clean, `mypy --strict` clean (53 files) |
 | Dependencies | `pip-audit`: no known vulnerabilities; `npm audit --omit=dev`: 0 |
 | Frontend | `tsc` OK, ESLint OK, Vitest 55/55, `next build` OK (11 routes) |
+| CI | `.github/workflows/ci.yml` runs on every PR and push to `main`: backend (ruff, mypy strict, pytest against PostgreSQL 16 with coverage ≥ 85%, pip-audit), frontend (tsc, ESLint, Vitest, `next build`, npm audit), container image build. Actions pinned by commit SHA; read-only token |
 | Full stack | `docker compose up --build`: all 3 services healthy; migrations up to 0003 applied on start |
 | End-to-end | `scripts/smoke.sh` through the frontend proxy: 15/15 checks; async 202 → completed verified live |
 | Security reviews | AppSec review (ASVS/Top 10) and an offensive "cross-issue" hunt. Every finding was fixed or recorded as a limitation (section 4) |
