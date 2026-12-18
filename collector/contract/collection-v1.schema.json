@@ -1,0 +1,663 @@
+{
+  "$defs": {
+    "CollectedAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "user": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "User",
+          "type": "array"
+        },
+        "computer": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Computer",
+          "type": "array"
+        },
+        "group_memberships": {
+          "default": true,
+          "title": "Group Memberships",
+          "type": "boolean"
+        }
+      },
+      "title": "CollectedAttributes",
+      "type": "object"
+    },
+    "CollectorInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "CollectorInfo",
+      "type": "object"
+    },
+    "ComputerRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "object_guid": {
+          "pattern": "^[0-9a-fA-F-]{32,36}$",
+          "title": "Object Guid",
+          "type": "string"
+        },
+        "object_sid": {
+          "anyOf": [
+            {
+              "pattern": "^S-1-[0-9-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Sid"
+        },
+        "distinguished_name": {
+          "maxLength": 1024,
+          "minLength": 3,
+          "title": "Distinguished Name",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "dns_hostname": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dns Hostname"
+        },
+        "operating_system": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operating System"
+        },
+        "operating_system_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operating System Version"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "last_logon": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "const": "never",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Logon"
+        }
+      },
+      "required": [
+        "object_guid",
+        "distinguished_name",
+        "name"
+      ],
+      "title": "ComputerRecord",
+      "type": "object"
+    },
+    "EnvironmentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "domain_dns_name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9.-]+$",
+          "title": "Domain Dns Name",
+          "type": "string"
+        },
+        "domain_sid": {
+          "anyOf": [
+            {
+              "pattern": "^S-1-[0-9-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain Sid"
+        },
+        "forest_dns_name": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forest Dns Name"
+        }
+      },
+      "required": [
+        "domain_dns_name"
+      ],
+      "title": "EnvironmentInfo",
+      "type": "object"
+    },
+    "GroupRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "object_guid": {
+          "pattern": "^[0-9a-fA-F-]{32,36}$",
+          "title": "Object Guid",
+          "type": "string"
+        },
+        "object_sid": {
+          "anyOf": [
+            {
+              "pattern": "^S-1-[0-9-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Sid"
+        },
+        "distinguished_name": {
+          "maxLength": 1024,
+          "minLength": 3,
+          "title": "Distinguished Name",
+          "type": "string"
+        },
+        "sam_account_name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Sam Account Name",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "group_scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "domain_local",
+                "global",
+                "universal",
+                "builtin"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Scope"
+        },
+        "is_security": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Security"
+        },
+        "members": {
+          "items": {
+            "maxLength": 1024,
+            "minLength": 3,
+            "type": "string"
+          },
+          "maxItems": 100000,
+          "title": "Members",
+          "type": "array"
+        }
+      },
+      "required": [
+        "object_guid",
+        "distinguished_name",
+        "sam_account_name",
+        "name"
+      ],
+      "title": "GroupRecord",
+      "type": "object"
+    },
+    "OURecord": {
+      "additionalProperties": false,
+      "properties": {
+        "distinguished_name": {
+          "maxLength": 1024,
+          "minLength": 3,
+          "title": "Distinguished Name",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "distinguished_name",
+        "name"
+      ],
+      "title": "OURecord",
+      "type": "object"
+    },
+    "ScopeInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "base_dns": {
+          "items": {
+            "maxLength": 1024,
+            "minLength": 3,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Base Dns",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "base_dns"
+      ],
+      "title": "ScopeInfo",
+      "type": "object"
+    },
+    "UserRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "object_guid": {
+          "pattern": "^[0-9a-fA-F-]{32,36}$",
+          "title": "Object Guid",
+          "type": "string"
+        },
+        "object_sid": {
+          "anyOf": [
+            {
+              "pattern": "^S-1-[0-9-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Sid"
+        },
+        "distinguished_name": {
+          "maxLength": 1024,
+          "minLength": 3,
+          "title": "Distinguished Name",
+          "type": "string"
+        },
+        "sam_account_name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Sam Account Name",
+          "type": "string"
+        },
+        "user_principal_name": {
+          "anyOf": [
+            {
+              "maxLength": 320,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Principal Name"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "department": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Department"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "manager": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 3,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manager"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "admin_count": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Admin Count"
+        },
+        "when_created": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When Created"
+        },
+        "last_logon": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "const": "never",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Logon"
+        },
+        "password_last_set": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "const": "never",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Password Last Set"
+        },
+        "account_expires": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "const": "never",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account Expires"
+        }
+      },
+      "required": [
+        "object_guid",
+        "distinguished_name",
+        "sam_account_name"
+      ],
+      "title": "UserRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "1.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "collector": {
+      "$ref": "#/$defs/CollectorInfo"
+    },
+    "collected_at": {
+      "format": "date-time",
+      "title": "Collected At",
+      "type": "string"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentInfo"
+    },
+    "scope": {
+      "$ref": "#/$defs/ScopeInfo"
+    },
+    "collected_attributes": {
+      "$ref": "#/$defs/CollectedAttributes"
+    },
+    "organizational_units": {
+      "items": {
+        "$ref": "#/$defs/OURecord"
+      },
+      "maxItems": 50000,
+      "title": "Organizational Units",
+      "type": "array"
+    },
+    "users": {
+      "items": {
+        "$ref": "#/$defs/UserRecord"
+      },
+      "maxItems": 200000,
+      "title": "Users",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/GroupRecord"
+      },
+      "maxItems": 100000,
+      "title": "Groups",
+      "type": "array"
+    },
+    "computers": {
+      "items": {
+        "$ref": "#/$defs/ComputerRecord"
+      },
+      "maxItems": 200000,
+      "title": "Computers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "collector",
+    "collected_at",
+    "environment",
+    "scope",
+    "collected_attributes",
+    "users"
+  ],
+  "title": "IdentityOps collection document v1",
+  "type": "object",
+  "$id": "https://identityops.local/contracts/collection-v1.schema.json"
+}

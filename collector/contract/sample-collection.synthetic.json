@@ -1,0 +1,227 @@
+{
+  "contract_version": "1.0",
+  "collector": {
+    "name": "identityops-demo-generator",
+    "version": "1.0.0"
+  },
+  "collected_at": "2026-12-01T00:00:00+00:00",
+  "synthetic": true,
+  "environment": {
+    "domain_dns_name": "sample.example",
+    "domain_sid": "S-1-5-21-2022050301-3545373330-3337446730",
+    "forest_dns_name": "sample.example"
+  },
+  "scope": {
+    "base_dns": [
+      "DC=sample,DC=example"
+    ],
+    "description": "SYNTHETIC demo dataset - not real data"
+  },
+  "collected_attributes": {
+    "user": [
+      "enabled",
+      "last_logon",
+      "password_last_set",
+      "account_expires",
+      "when_created",
+      "manager",
+      "owner",
+      "department",
+      "title",
+      "user_principal_name",
+      "display_name",
+      "admin_count",
+      "object_sid"
+    ],
+    "computer": [
+      "enabled",
+      "last_logon",
+      "operating_system",
+      "dns_hostname",
+      "object_sid"
+    ],
+    "group_memberships": true
+  },
+  "organizational_units": [
+    {
+      "distinguished_name": "OU=Corp,DC=sample,DC=example",
+      "name": "Corp"
+    },
+    {
+      "distinguished_name": "OU=Users,OU=Corp,DC=sample,DC=example",
+      "name": "Users"
+    },
+    {
+      "distinguished_name": "OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "name": "Finance"
+    },
+    {
+      "distinguished_name": "OU=HumanResources,OU=Users,OU=Corp,DC=sample,DC=example",
+      "name": "HumanResources"
+    },
+    {
+      "distinguished_name": "OU=IT,OU=Users,OU=Corp,DC=sample,DC=example",
+      "name": "IT"
+    }
+  ],
+  "users": [
+    {
+      "object_guid": "b2b47ae7-a648-4fe6-af6b-8421ad9593b4",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1162",
+      "distinguished_name": "CN=Isabel Jensen,OU=Users,OU=Corp,DC=sample,DC=example",
+      "sam_account_name": "ijensen",
+      "user_principal_name": "ijensen@sample.example",
+      "display_name": "Isabel Jensen",
+      "department": "Executive",
+      "title": "Chief Executive Officer",
+      "manager": null,
+      "owner": null,
+      "enabled": true,
+      "admin_count": false,
+      "when_created": "2021-11-21T17:37:00+00:00",
+      "last_logon": "2026-11-29T01:42:00+00:00",
+      "password_last_set": "2026-10-07T15:52:00+00:00",
+      "account_expires": "never"
+    },
+    {
+      "object_guid": "f5efd434-db04-4aae-8f4c-c239703cff0b",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1163",
+      "distinguished_name": "CN=Gabriela Duarte,OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "sam_account_name": "gduarte",
+      "user_principal_name": "gduarte@sample.example",
+      "display_name": "Gabriela Duarte",
+      "department": "Finance",
+      "title": "Head of Finance",
+      "manager": "CN=Isabel Jensen,OU=Users,OU=Corp,DC=sample,DC=example",
+      "owner": null,
+      "enabled": true,
+      "admin_count": false,
+      "when_created": "2021-02-22T16:21:00+00:00",
+      "last_logon": "2026-11-26T13:01:00+00:00",
+      "password_last_set": "2026-06-03T00:58:00+00:00",
+      "account_expires": "never"
+    },
+    {
+      "object_guid": "8795ad0f-08ae-412f-9ef4-91a6c9794969",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1164",
+      "distinguished_name": "CN=Karina Costa,OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "sam_account_name": "kcosta",
+      "user_principal_name": "kcosta@sample.example",
+      "display_name": "Karina Costa",
+      "department": "Finance",
+      "title": "Specialist",
+      "manager": "CN=Gabriela Duarte,OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "owner": null,
+      "enabled": true,
+      "admin_count": false,
+      "when_created": "2022-05-02T14:46:00+00:00",
+      "last_logon": "2026-07-21T05:26:00+00:00",
+      "password_last_set": "2026-08-06T04:36:00+00:00",
+      "account_expires": "never"
+    },
+    {
+      "object_guid": "96e835e6-5864-442b-9e8c-8b63ce66e9ee",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1165",
+      "distinguished_name": "CN=Marina Klein,OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "sam_account_name": "mklein",
+      "user_principal_name": "mklein@sample.example",
+      "display_name": "Marina Klein",
+      "department": "Finance",
+      "title": "Analyst",
+      "manager": "CN=Gabriela Duarte,OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "owner": null,
+      "enabled": true,
+      "admin_count": false,
+      "when_created": "2022-12-15T02:06:00+00:00",
+      "last_logon": "2025-07-19T14:13:00+00:00",
+      "password_last_set": "2026-08-24T14:30:00+00:00",
+      "account_expires": "never"
+    },
+    {
+      "object_guid": "68d6710e-917e-4916-ab76-1fc54a5792b2",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1166",
+      "distinguished_name": "CN=Isabel Nakamura,OU=Disabled Users,OU=Corp,DC=sample,DC=example",
+      "sam_account_name": "inakamura",
+      "user_principal_name": "inakamura@sample.example",
+      "display_name": "Isabel Nakamura",
+      "department": "Finance",
+      "title": "Engineer",
+      "manager": "CN=Gabriela Duarte,OU=Finance,OU=Users,OU=Corp,DC=sample,DC=example",
+      "owner": null,
+      "enabled": false,
+      "admin_count": false,
+      "when_created": "2022-12-02T02:22:00+00:00",
+      "last_logon": "2025-09-14T06:46:00+00:00",
+      "password_last_set": "2026-07-10T08:09:00+00:00",
+      "account_expires": "never"
+    }
+  ],
+  "groups": [
+    {
+      "object_guid": "9a9a80fd-ea7b-4bf5-9eb5-61a421636369",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-512",
+      "distinguished_name": "CN=Domain Admins,CN=Users,DC=sample,DC=example",
+      "sam_account_name": "Domain Admins",
+      "name": "Domain Admins",
+      "description": "Built-in Domain Admins",
+      "group_scope": "global",
+      "is_security": true,
+      "members": []
+    },
+    {
+      "object_guid": "10c67fd9-94b2-48fd-a02f-34a6795b929e",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-519",
+      "distinguished_name": "CN=Enterprise Admins,CN=Users,DC=sample,DC=example",
+      "sam_account_name": "Enterprise Admins",
+      "name": "Enterprise Admins",
+      "description": "Built-in Enterprise Admins",
+      "group_scope": "global",
+      "is_security": true,
+      "members": []
+    },
+    {
+      "object_guid": "d6645fa9-e8a8-429f-835e-fa259b08923d",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-518",
+      "distinguished_name": "CN=Schema Admins,CN=Users,DC=sample,DC=example",
+      "sam_account_name": "Schema Admins",
+      "name": "Schema Admins",
+      "description": "Built-in Schema Admins",
+      "group_scope": "global",
+      "is_security": true,
+      "members": []
+    },
+    {
+      "object_guid": "3bfd1d33-8d00-48ec-8265-0644781f9c58",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-520",
+      "distinguished_name": "CN=Group Policy Creator Owners,CN=Users,DC=sample,DC=example",
+      "sam_account_name": "Group Policy Creator Owners",
+      "name": "Group Policy Creator Owners",
+      "description": "Built-in Group Policy Creator Owners",
+      "group_scope": "global",
+      "is_security": true,
+      "members": []
+    }
+  ],
+  "computers": [
+    {
+      "object_guid": "c9aa291e-adbc-4cfe-89e5-79cafbcab28d",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1283",
+      "distinguished_name": "CN=WS-1000,OU=Workstations,OU=Computers,OU=Corp,DC=sample,DC=example",
+      "name": "WS-1000",
+      "dns_hostname": "ws-1000.sample.example",
+      "operating_system": "Windows 10 Enterprise",
+      "enabled": true,
+      "last_logon": "2026-07-23T04:04:00+00:00"
+    },
+    {
+      "object_guid": "b9123234-3013-4915-a3b9-3313979abeec",
+      "object_sid": "S-1-5-21-2022050301-3545373330-3337446730-1284",
+      "distinguished_name": "CN=WS-1001,OU=Workstations,OU=Computers,OU=Corp,DC=sample,DC=example",
+      "name": "WS-1001",
+      "dns_hostname": "ws-1001.sample.example",
+      "operating_system": "Windows 10 Enterprise",
+      "enabled": true,
+      "last_logon": "2026-11-29T19:19:00+00:00"
+    }
+  ]
+}
