@@ -130,6 +130,17 @@ npm run typecheck && npm run lint && npm test && npm run build
 npm audit --omit=dev
 ```
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs the same gates on every pull request and push to `main`:
+
+- **backend:** ruff, mypy strict, pytest against a PostgreSQL 16 service container (coverage must stay at least 85%), and `pip-audit --strict`;
+- **frontend:** typecheck, lint, Vitest, `next build`, and `npm audit` on runtime dependencies;
+- **containers:** `docker compose config` and image build, without pushing.
+
+Third-party actions are pinned by commit SHA, and the workflow token is read-only. To update an action, bump the
+SHA and the `# vX.Y.Z` comment together.
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
